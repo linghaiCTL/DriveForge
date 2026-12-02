@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveForge — Multi-Camera Driving Video Synthesis &amp; Real-Time Simulation</title>
+  <meta name="description" content="DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <!-- Minimal Top Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="DriveForge home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M21 7l-9 5-9-5"/>
+          </svg>
+        </span>
+        <span>DriveForge</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#showcase">Results</a>
+        <a href="#world-editing">Editing</a>
+        <a href="#method">Method</a>
+        <a href="#applications">Applications</a>
+        <a href="#citation">Cite</a>
+      </nav>
+
+      <a href="https://github.com/linghaiCTL/DriveForge" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <h1 class="hero-title" id="hero-title">DriveForge</h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <div class="hero-authors" id="hero-authors"></div>
+
+          <div class="hero-actions">
+            <a id="link-paper" href="#citation" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Paper</span>
+            </a>
+            <a id="link-code" href="https://github.com/linghaiCTL/DriveForge" class="btn btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>Code</span>
+            </a>
+            <a id="link-weights" href="https://huggingface.co/Magnefic/DriveForge" class="btn btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span>Weights</span>
+            </a>
+            <span id="link-techreport" class="btn btn-soon" title="Technical Report coming soon" aria-disabled="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Tech Report <em class="soon-tag">Soon</em></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Clean Hero Driving Theater -->
+        <div class="stage-frame">
+          <div class="stage-bar">
+            <div class="pill-tabs" id="hero-clip-tabs" role="group" aria-label="Featured driving rollouts"></div>
+          </div>
+
+          <div class="stage-body">
+            <div class="cam-row" id="hero-cam-labels"></div>
+            <div class="video-box">
+              <video id="hero-video" muted playsinline loop preload="auto"></video>
+              <div class="grid2x3-overlays" id="hero-grid-overlays" hidden aria-hidden="true"></div>
+            </div>
+
+            <div class="slim-controls">
+              <button type="button" class="play-icon-btn" id="hero-play-btn" aria-label="Play or pause"></button>
+              <input type="range" class="scrubber" id="hero-scrubber" min="0" max="100" step="0.1" value="0" aria-label="Timeline">
+              <span class="time-text tabular" id="hero-time">0.0s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concise Readable Intro + Whisper-Clean Key Metrics -->
+        <div class="hero-intro-wrap">
+          <p class="hero-lead" id="hero-lead"></p>
+          <div class="stat-strip" id="highlights-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Dataset & Bi-vs-Real-Time Showcase -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Multi-Camera Generation</h2>
+          <div class="pill-tabs" id="showcase-tabs" role="group" aria-label="Dataset selector"></div>
+        </div>
+
+        <div class="stage-frame">
+          <!-- Single Dataset Filmstrip View -->
+          <div id="showcase-single-view">
+            <div class="stage-body">
+              <div class="cam-row" id="sc-cam-labels"></div>
+              <div class="video-box">
+                <video id="sc-video" muted playsinline loop preload="auto"></video>
+                <div class="grid2x3-overlays" id="sc-grid-overlays" hidden aria-hidden="true"></div>
+              </div>
+
+              <div class="slim-controls">
+                <button type="button" class="play-icon-btn" id="sc-play-btn" aria-label="Play or pause"></button>
+                <input type="range" class="scrubber" id="sc-scrubber" min="0" max="100" step="0.1" value="0" aria-label="Timeline">
+                <span class="time-text tabular" id="sc-time">0.0s</span>
+              </div>
+
+              <!-- Pure Visual Thumbnail Filmstrip (Zero cryptic case numbers) -->
+              <div class="filmstrip-bar">
+                <button type="button" class="nav-arrow" id="sc-prev" aria-label="Previous scene">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="filmstrip" id="sc-filmstrip" role="listbox" aria-label="Select driving scene"></div>
+                <button type="button" class="nav-arrow" id="sc-next" aria-label="Next scene">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual-Track Bidirectional vs Real-Time Autoregressive -->
+          <div id="showcase-biar-view" hidden>
+            <div class="stage-bar">
+              <span class="subtle-note">Same scene · Locked timeline</span>
+              <div class="pill-tabs" id="bi-ar-pair-tabs"></div>
+            </div>
+
+            <div class="stage-body">
+              <div class="cam-row" id="bi-ar-cam-labels"></div>
+
+              <div class="dual-track">
+                <div class="dual-label" id="bi-track-label"></div>
+                <div class="video-box">
+                  <video id="sync-video-bi" muted playsinline loop preload="metadata"></video>
+                </div>
+              </div>
+
+              <div class="dual-track">
+                <div class="dual-label is-accent" id="ar-track-label"></div>
+                <div class="video-box">
+                  <video id="sync-video-ar" muted playsinline loop preload="metadata"></video>
+                </div>
+              </div>
+
+              <div class="slim-controls">
+                <button type="button" class="play-icon-btn" id="sync-play-btn" aria-label="Play or pause"></button>
+                <input type="range" class="scrubber" id="sync-scrubber" min="0" max="100" step="0.1" value="0" aria-label="Synchronized timeline">
+                <span class="time-text tabular" id="sync-time">0.0s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 720p World Editing -->
+    <section class="section section-subtle" id="world-editing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Interactive World Editing</h2>
+            <p class="section-sub">One underlying 3D driving scenario, six synchronized weather and visual worlds.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Editing mode">
+            <button type="button" id="edit-mode-split" aria-pressed="true">Compare</button>
+            <button type="button" id="edit-mode-instant" aria-pressed="false">Switch</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-bar">
+            <div class="style-pills" id="world-style-pills" hidden></div>
+
+            <div class="split-selectors" id="world-split-selectors">
+              <select id="split-left-select" class="clean-select" aria-label="Left world"></select>
+              <span class="vs-sep">vs.</span>
+              <select id="split-right-select" class="clean-select" aria-label="Right world"></select>
+            </div>
+
+            <span class="subtle-note" id="world-hint">Drag slider to compare</span>
+          </div>
+
+          <div class="stage-body">
+            <div id="world-split-view">
+              <div class="split-stage" id="split-stage" style="--split: 50%;">
+                <video id="split-video-right" muted playsinline loop preload="auto"></video>
+                <div class="split-overlay">
+                  <video id="split-video-left" muted playsinline loop preload="auto"></video>
+                </div>
+                <div class="grid2x3-overlays" id="split-grid-overlays" aria-hidden="true"></div>
+                <span class="split-tag split-tag-left" id="split-tag-left">Rainy</span>
+                <span class="split-tag split-tag-right" id="split-tag-right">Sci-Fi</span>
+                <div class="split-divider">
+                  <div class="split-handle" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="world-instant-view" hidden>
+              <div class="instant-stage" id="instant-stage">
+                <div class="grid2x3-overlays" id="instant-grid-overlays" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="slim-controls">
+              <button type="button" class="play-icon-btn" id="world-play-btn" aria-label="Play or pause"></button>
+              <input type="range" class="scrubber" id="world-scrubber" min="0" max="100" step="0.1" value="0" aria-label="World editing timeline">
+              <span class="time-text tabular" id="world-time">0.0s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method (Exact Paper Pipeline.pdf) -->
+    <section class="section" id="method">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Method</h2>
+        </div>
+
+        <div class="figure-shell">
+          <div class="pdf-figure-frame" id="method-pdf-frame" title="Click to inspect full-screen"></div>
+          <p class="figure-prose">
+            Given initial multi-camera observations, terrain-aware world scenarios, calibrated camera ray geometry (GeoRay), and motion-aware captions, DriveForge equips a video diffusion backbone with five ControlNet blocks and adjacent-view cross-view attention to form a bidirectional world model. A three-stage distillation pipeline—causalization, Causal Consistency Distillation, and on-policy Self-Forcing DMD—then converts it into a four-step autoregressive generator capable of real-time five-camera simulation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Applications (Exact Paper Application1/2/3.pdf) -->
+    <section class="section section-subtle" id="applications">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Applications</h2>
+          <div class="pill-tabs" id="app-tabs" role="tablist" aria-label="Applications"></div>
+        </div>
+
+        <div class="app-showcase" id="app-studio-panel"></div>
+      </div>
+    </section>
+
+    <!-- Clean Citation & Open Source Band -->
+    <section class="section" id="citation">
+      <div class="container">
+        <div class="cite-layout">
+          <div>
+            <h2 class="section-title" style="margin-bottom:10px;">Citation</h2>
+            <p class="section-sub" style="margin-bottom:18px;">
+              Inference code and pretrained multi-camera weights will be publicly released to support research in driving data synthesis and interactive simulation.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="https://github.com/linghaiCTL/DriveForge" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
+              <a href="https://huggingface.co/Magnefic/DriveForge" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Hugging Face</a>
+            </div>
+          </div>
+
+          <div class="bibtex-card">
+            <button type="button" class="copy-pill" id="copy-bibtex-btn">Copy</button>
+            <pre id="bibtex-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>DriveForge</strong> · Peking University &amp; Huaqiao University</span>
+      <span>Synchronized 5-camera video rollouts at 10 Hz</span>
+    </div>
+  </footer>
+
+  <!-- Full-Screen PDF Figure Lightbox -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modal-title">Preview</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="modal-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="modal-btn">Open PDF ↗</a>
+          <button type="button" class="modal-btn" id="modal-close-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="js/media-config.js?v=3" defer></script>
+  <script src="js/app.js?v=3" defer></script>
+</body>
+</html>
