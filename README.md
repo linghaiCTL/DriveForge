@@ -31,7 +31,7 @@
 
 <br>
 
-<img src="assets/teaser.jpg" width="100%" alt="DriveForge synchronized five-camera driving video generation">
+<img src="assets/driveforge-teaser.jpg" width="100%" alt="DriveForge synchronized five-camera driving video generation">
 
 </div>
 
