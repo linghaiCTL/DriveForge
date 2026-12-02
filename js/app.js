@@ -87,21 +87,23 @@
     document.getElementById("hero-lead").textContent = CFG.meta.lead;
 
     const authorsEl = document.getElementById("hero-authors");
-    const authorHtml = CFG.meta.authors
-      .map((a, idx) => {
-        const isLast = idx === CFG.meta.authors.length - 1;
-        const comma = isLast ? "" : ", ";
-        const br = a.breakAfter ? "<br>" : "";
-        return `<strong>${a.name}</strong>${a.affiliation ? `<sup>${a.affiliation}</sup>` : ""}${comma}${br}`;
-      })
-      .join("");
-    const affilHtml = (CFG.meta.affiliations || [])
-      .map((af) => `<span><sup>${af.id}</sup>${af.name}</span>`)
-      .join(" &emsp; ");
-    const hasCorr = CFG.meta.authors.some((a) => a.corresponding);
-    authorsEl.innerHTML = `<div>${authorHtml}</div><div style="margin-top:6px;font-size:13.5px;color:var(--ink-muted);">${affilHtml}${
-      hasCorr ? ' &emsp; <span style="font-size:12.5px;"><sup>†</sup>Corresponding author</span>' : ""
-    }</div>`;
+    if (authorsEl) {
+      const authorHtml = CFG.meta.authors
+        .map((a, idx) => {
+          const isLast = idx === CFG.meta.authors.length - 1;
+          const comma = isLast ? "" : ", ";
+          const br = a.breakAfter ? "<br>" : "";
+          return `<strong>${a.name}</strong>${a.affiliation ? `<sup>${a.affiliation}</sup>` : ""}${comma}${br}`;
+        })
+        .join("");
+      const affilHtml = (CFG.meta.affiliations || [])
+        .map((af) => `<span><sup>${af.id}</sup>${af.name}</span>`)
+        .join(" &emsp; ");
+      const hasCorr = CFG.meta.authors.some((a) => a.corresponding);
+      authorsEl.innerHTML = `<div>${authorHtml}</div><div style="margin-top:6px;font-size:13.5px;color:var(--ink-muted);">${affilHtml}${
+        hasCorr ? ' &emsp; <span style="font-size:12.5px;"><sup>†</sup>Corresponding author</span>' : ""
+      }</div>`;
+    }
 
     Object.entries({
       "link-paper": CFG.meta.links.paper,
