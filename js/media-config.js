@@ -27,7 +27,7 @@ window.DRIVEFORGE_CONFIG = {
       { id: "2", name: "Huaqiao University" }
     ],
     links: {
-      paper: "#citation",
+      paper: "https://arxiv.org/abs/2612.03708",
       code: "https://github.com/linghaiCTL/DriveForge",
       weights: "https://huggingface.co/Magnefic/DriveForge"
     }
@@ -175,7 +175,7 @@ window.DRIVEFORGE_CONFIG = {
   bibtex: `@article{chen2026driveforge,
   title   = {DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation},
   author  = {Tianle Chen and Yizao Tang and Junhao Wang and Suzhe Xu and Yiyang Tian and Qiyu Dai and Mengyu Chu and Pengshuai Wang and Baoquan Chen and Wenzheng Chen},
-  journal = {arXiv preprint arXiv:2612.xxxxx},
+  journal = {arXiv preprint arXiv:2612.03708},
   year    = {2026}
 }`
 };
