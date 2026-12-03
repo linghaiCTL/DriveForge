@@ -17,6 +17,6 @@ venv/
 *.pt
 *.pth
 *.bin
-checkpoints/
-data/
-outputs/
+/checkpoints/
+/data/
+/outputs/
