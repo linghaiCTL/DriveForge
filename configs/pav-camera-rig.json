@@ -1,0 +1,46 @@
+{
+  "camera_keys": [
+    "front_wide",
+    "cross_right",
+    "rear_right",
+    "rear_left",
+    "cross_left"
+  ],
+  "camera_view_mapping": {
+    "front_wide": 0,
+    "cross_right": 1,
+    "rear_right": 2,
+    "rear_left": 4,
+    "cross_left": 5
+  },
+  "camera_prefix_mapping": {
+    "front_wide": "The camera faces forward.",
+    "cross_right": "The camera faces forward and right.",
+    "rear_right": "The camera faces backward and right.",
+    "rear_left": "The camera faces backward and left.",
+    "cross_left": "The camera faces forward and left."
+  },
+  "cross_view_neighbors": {
+    "front_wide": [
+      "cross_right",
+      "cross_left"
+    ],
+    "cross_right": [
+      "front_wide",
+      "rear_right"
+    ],
+    "rear_right": [
+      "cross_right",
+      "rear_left"
+    ],
+    "rear_left": [
+      "rear_right",
+      "cross_left"
+    ],
+    "cross_left": [
+      "rear_left",
+      "front_wide"
+    ]
+  },
+  "geometry_policy": "native PhysicalAI-AV f-theta fisheye intrinsic and calibrated camera-to-ego transform; static rig only"
+}

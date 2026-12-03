@@ -1,0 +1,45 @@
+{
+  "camera_keys": [
+    "CAM_FRONT",
+    "CAM_FRONT_RIGHT",
+    "CAM_BACK_RIGHT",
+    "CAM_BACK_LEFT",
+    "CAM_FRONT_LEFT"
+  ],
+  "camera_view_mapping": {
+    "CAM_FRONT": 0,
+    "CAM_FRONT_RIGHT": 1,
+    "CAM_BACK_RIGHT": 2,
+    "CAM_BACK_LEFT": 4,
+    "CAM_FRONT_LEFT": 5
+  },
+  "camera_prefix_mapping": {
+    "CAM_FRONT": "The camera faces forward.",
+    "CAM_FRONT_RIGHT": "The camera faces forward and right.",
+    "CAM_BACK_RIGHT": "The camera faces backward and right.",
+    "CAM_BACK_LEFT": "The camera faces backward and left.",
+    "CAM_FRONT_LEFT": "The camera faces forward and left."
+  },
+  "cross_view_neighbors": {
+    "CAM_FRONT": [
+      "CAM_FRONT_RIGHT",
+      "CAM_FRONT_LEFT"
+    ],
+    "CAM_FRONT_RIGHT": [
+      "CAM_FRONT",
+      "CAM_BACK_RIGHT"
+    ],
+    "CAM_BACK_RIGHT": [
+      "CAM_FRONT_RIGHT"
+    ],
+    "CAM_BACK_LEFT": [
+      "CAM_FRONT_LEFT"
+    ],
+    "CAM_FRONT_LEFT": [
+      "CAM_FRONT",
+      "CAM_BACK_LEFT"
+    ]
+  },
+  "geometry_policy": "native nuScenes rectified-pinhole intrinsic and calibrated_sensor camera-to-ego transform; static real rig only; no future ego pose in GeoRay",
+  "view_embedding_transfer": "Reuse PAV learned rows[0,1,2,4,5] by physical direction/order; do not replace actual calibration with PAV geometry."
+}

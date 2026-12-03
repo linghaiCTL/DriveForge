@@ -1,0 +1,44 @@
+{
+  "camera_keys": [
+    "pinhole_front",
+    "pinhole_front_right",
+    "pinhole_side_right",
+    "pinhole_side_left",
+    "pinhole_front_left"
+  ],
+  "camera_view_mapping": {
+    "pinhole_front": 0,
+    "pinhole_front_right": 1,
+    "pinhole_side_right": 2,
+    "pinhole_side_left": 4,
+    "pinhole_front_left": 5
+  },
+  "camera_prefix_mapping": {
+    "pinhole_front": "The camera faces forward.",
+    "pinhole_front_right": "The camera faces forward and right.",
+    "pinhole_side_right": "The camera faces right.",
+    "pinhole_side_left": "The camera faces left.",
+    "pinhole_front_left": "The camera faces forward and left."
+  },
+  "cross_view_neighbors": {
+    "pinhole_front": [
+      "pinhole_front_right",
+      "pinhole_front_left"
+    ],
+    "pinhole_front_right": [
+      "pinhole_front",
+      "pinhole_side_right"
+    ],
+    "pinhole_side_right": [
+      "pinhole_front_right"
+    ],
+    "pinhole_side_left": [
+      "pinhole_front_left"
+    ],
+    "pinhole_front_left": [
+      "pinhole_front",
+      "pinhole_side_left"
+    ]
+  },
+  "view_embedding_transfer": "Reuse existing PAV table rows [0,1,2,4,5] by view order for weight continuity. Camera names describe actual Waymo directions; this is not a claim of identical physical rigs. GeoRay uses each actual native calibration."
+}
