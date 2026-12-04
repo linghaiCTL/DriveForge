@@ -40,6 +40,7 @@
 
 ## News
 
+- **[2026-12]** All 4 pretrained BF16 checkpoints (`DriveForge-PAV-AR`, `DriveForge-PAV-Bi`, `DriveForge-nuScenes-Bi`, `DriveForge-Waymo-Bi`) are live on [Hugging Face](https://huggingface.co/Magnefic/DriveForge)!
 - **[2026-12]** Preprint is live on arXiv: [arXiv:2612.03708](https://arxiv.org/abs/2612.03708)!
 - **[2026-12]** Multi-camera **inference code** (`driveforge`) is released under Apache-2.0, supporting bidirectional 720p synthesis (`DriveForge-*-Bi`), 4-step causal autoregressive rollout (`DriveForge-PAV-AR`), multi-GPU Ulysses Sequence Parallelism, and `TAEW2.2-Super` streaming decoding.
 - **[2026-12]** Project page is live at [linghaictl.github.io/DriveForge](https://linghaictl.github.io/DriveForge) with interactive synchronized 5-camera rollouts and native 720p world editing!
@@ -64,7 +65,7 @@
 
 - [x] **Project Page** — Interactive multi-dataset rollouts & native 720p world editing ([linghaictl.github.io/DriveForge](https://linghaictl.github.io/DriveForge))
 - [x] **Inference & WS Rendering Code** — Clean Apache-2.0 inference package (`driveforge`), terrain-aware world-anchored ground-grid WS renderer (`scripts/render_ws.py`), and CLIs for bidirectional & causal autoregressive generation
-- [ ] **Pretrained Model Weights** — 4 verified BF16 checkpoints on [Hugging Face](https://huggingface.co/Magnefic/DriveForge) (uploading)
+- [x] **Pretrained Model Weights** — 4 verified BF16 checkpoints released on [Hugging Face](https://huggingface.co/Magnefic/DriveForge)
 - [x] **arXiv Paper** — Full manuscript and appendices ([arXiv:2612.03708](https://arxiv.org/abs/2612.03708))
 - [ ] **Technical Report** — Detailed engineering and system report
 
